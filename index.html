@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>طريق التحصيلي</title>
+<meta name="claude:search" content="موقع عربي لمذاكرة التحصيلي: جدول بالتاريخ، دروس الفيزياء والرياضيات والكيمياء والأحياء، اختبارات على شكل لعبة، وقسم للأخطاء والمراجعة.">
+<style>
+:root{--bg:#f4f6fb;--c:#fff;--t:#18213a;--m:#66708c;--a:#2456c7;--ok:#16804a;--no:#c23434;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1424;--c:#1a2136;--t:#eaeefa;--m:#99a3c0;--a:#6f9bff;--ok:#4cc98a;--no:#ff7b7b;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.6 system-ui,sans-serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--c);display:flex;gap:12px;align-items:center;padding:8px 14px;z-index:3}
+main,nav{max-width:640px;margin:auto;padding:12px}nav{display:none}nav.on{display:block}
+button,textarea{font:inherit;color:var(--t);background:var(--c);border:1px solid #8885;border-radius:10px;padding:8px 12px}
+.w{display:block;width:100%;text-align:start;margin:6px 0}.card{background:var(--c);border-radius:14px;padding:12px;margin:8px 0}
+.m{color:var(--m);font-size:14px}.done span{text-decoration:line-through;color:var(--m)}label{display:flex;gap:8px;padding:4px 0}
+textarea{width:100%;min-height:100px}
+#road{position:relative;height:340px;overflow:hidden;border-radius:14px;background:repeating-linear-gradient(90deg,var(--c) 0 calc(33.33% - 2px),#8885 0 33.33%)}
+.sign{position:absolute;top:20px;width:31%;min-height:90px;border:3px solid var(--a);font-size:14px;overflow-wrap:anywhere;padding:4px}
+#me{position:absolute;bottom:14px;width:54px;height:58px;border-radius:50% 50% 40% 40%;background:#e58a1f;transition:right .5s,bottom .6s}
+#me::before{content:"••";position:absolute;top:6px;width:100%;text-align:center;font-size:28px;color:#fff}
+</style></head><body>
+<header><button id="menu" aria-label="القائمة">☰</button><b>طريق التحصيلي</b></header>
+<nav id="nav"></nav><main id="v">جاري التحميل…</main>
+<script>
+const SUB={p:["الفيزياء","أساسيات الفيزياء|مدخل إلى علم الفيزياء|الإزاحة والسرعة والتسارع|التسارع والسقوط الحر|القوى والوزن وقوانين نيوتن|المتجهات والاحتكاك والحركة المائلة|المقذوف والحركة الدائرية|الجاذبية|الحركة الدورانية|الاتزان والدفع والزخم|الشغل والطاقة|القدرة والآلات|الحرارة والديناميكا الحرارية|مبادئ وخصائص الموائع|الاهتزازات والموجات|دوبلر والرنين في الأعمدة|الضوء والألوان|الانعكاس والمرايا|الانكسار والعدسات|التداخل والحيود|الكهرباء الساكنة|المجالات الكهربائية|الكهرباء التيارية|الدوائر الكهربائية|المجالات والقوى المغناطيسية|قواعد اليد اليمنى|الحث الكهرومغناطيسي|الكهرومغناطيسية|نظرية الكم|الذرة|إلكترونيات الحالة الصلبة|الفيزياء النووية"],
+m:["الرياضيات","التبرير والبرهان|المسلمات والعلاقات الهندسية|المستقيم|المثلث|المضلعات والأشكال الرباعية|التشابه|التحويلات الهندسية|الدائرة|الأعداد الحقيقية والدوال|دوال خاصة|المتباينات|المصفوفات|الأعداد المركبة والمعادلة التربيعية|كثيرات الحدود|العمليات على الدوال|الدالة الجذرية|العلاقات والدوال النسبية|المتتابعات والمتسلسلات|نظرية ذات الحدين|الاحتمالات|حساب المثلثات|تحليل الدوال|الدوال الرئيسة والتحويلات الهندسية|الدوال الأسية واللوغاريتمية|المتطابقات المثلثية|القطوع|المتجهات|الإحداثيات القطبية والديكارتية|الإحصاء|النهايات|الاشتقاق والتكامل"],
+c:["الكيمياء","مقدمة في علم الكيمياء|الخواص والتغيرات والمخاليط|تركيب الذرة|العنصر والمركب والتفاعلات الكيميائية|الحسابات الكيميائية|الضوء والكم ومستويات الذرة|التوزيع الإلكتروني|الجدول الدوري الحديث|تصنيف العناصر وتدرج خواصها|الروابط والمركبات الأيونية|الرابطة الفلزية والتساهمية|تراكيب لويس وأشكال الجزيئات|الكهرسالبية والقوى بين الجزيئات|المادة الغازية|المواد السائلة والصلبة|تغيرات الحالة الفيزيائية|قوانين وحسابات الغازات|الطاقة والكيمياء الحرارية|سرعة التفاعلات الكيميائية|الاتزان الكيميائي|الهيدروكربونات|متشكلات الهيدروكربونات|مشتقات الهيدروكربونات|تفاعلات المشتقات|البوليمرات|الكيمياء الحيوية|المخاليط وتركيز المحلول|الذوبان والخواص الجامعة للمحاليل|الأحماض والقواعد|الأكسدة والاختزال|الكيمياء الكهربائية|البطاريات والتحليل الكهربائي"],
+b:["الأحياء","دراسة الحياة|تنظيم تنوع الحياة|البكتيريا والفيروسات|الطلائعيات|الفطريات|مدخل إلى الحيوانات|الديدان والرخويات|المفصليات|شوكيات الجلد واللافقاريات الحبلية|طائفة الأسماك|طائفة البرمائيات|طائفة الزواحف|طائفة الطيور|طائفة الثدييات|مقارنات بين الفقاريات|النباتات الوعائية واللاوعائية|الخلايا والأنسجة النباتية|الهرمونات واستجابة النباتات|النباتات الزهرية وتكاثرها|التراكيب الخلوية والعضيات|كيمياء الخلية|الطاقة الخلوية|البناء الضوئي والتنفس الخلوي|الجهاز الهيكلي|الجهاز العضلي|الجهاز العصبي|تنظيم الجهاز العصبي|الجهاز الدوراني|الجهازان التنفسي والإخراجي|الجهاز الهضمي|التغذية|جهاز الغدد الصم|جهاز التكاثر في الإنسان|مراحل نمو الجنين|جهاز المناعة|التكاثر الخلوي|الانقسام المنصف|الوراثة المندلية|الوراثة المعقدة والبشرية|المادة الوراثية|المخلوقات الحية وعلاقاتها المتبادلة|انتقال الطاقة في النظام البيئي|تدوير المواد|المجتمعات والمناطق الحيوية|الأنظمة البيئية المائية|علم بيئة الجماعات الحيوية|التنوع الحيوي والمحافظة عليه|سلوك الحيوان"]};
+const L={},IDS=[];for(const k in SUB)SUB[k][1].split("|").forEach((n,i)=>{L[k+(i+1)]={n,k};IDS.push(k+(i+1))});
+// أسئلة الملفات: {"p1":[["السؤال","الصحيح","خطأ","خطأ"]]}
+const Q={};
+const $=id=>document.getElementById(id),el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
+const DAY=864e5,D=s=>Date.parse(s),iso=t=>new Date(t).toISOString().slice(0,10),today=()=>iso(Date.now()+108e5);
+const fmt=s=>new Date(D(s)).toLocaleDateString("ar-SA-u-ca-gregory-nu-latn",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
+const off=s=>new Date(D(s)).getUTCDay()==4?"إجازة الخميس":s>="2027-02-27"&&s<="2027-03-08"?"العشر الأواخر":s>="2027-03-09"&&s<="2027-03-11"?"عيد الفطر":s>="2027-05-16"&&s<="2027-05-18"?"عيد الأضحى":"";
+const PLAN=[];for(let t=D("2027-01-03");t<=D("2027-05-29");t+=DAY)PLAN.push({d:iso(t),off:off(iso(t)),tasks:[]});
+const study=PLAN.filter(x=>!x.off&&x.d<"2027-05-16"),nf=Math.round(study.length*.65);
+const spread=(days,p)=>IDS.forEach((id,i)=>days[Math.floor(i*days.length/IDS.length)].tasks.push(p+id));
+spread(study.slice(0,nf),"F");spread(study.slice(nf),"C");
+const REV=["اختبار محاكي شامل","حل قسم الأخطاء","مراجعة الفيزياء","مراجعة الرياضيات","مراجعة الكيمياء","مراجعة الأحياء"];
+PLAN.filter(x=>!x.off&&x.d>="2027-05-16").forEach((x,i)=>x.note=REV[i%6]);
+
+let S={done:{},err:{}},X={},ref=null,chain=Promise.resolve(),saved="محفوظ في هذا المتصفح فقط";
+const pool=id=>(Q[id]||[]).concat(X[id]||[]).map((q,i)=>({id,key:id+"_"+i,q}));
+function save(name,val){try{localStorage.setItem("th_"+name,JSON.stringify(val))}catch(e){}
+ if(ref)chain=chain.then(()=>ref.doc(name).set(val)).catch(()=>{saved="تعذر الحفظ بالموقع، حاول مرة ثانية";alertBar()})}
+const alertBar=()=>{const b=$("st");if(b)b.textContent=saved};
+const mark=(id,on)=>{if(on)S.done[id]=S.done[id]||today();else delete S.done[id];save("main",S)};
+const v=$("v");let tick;
+function page(title){clearInterval(tick);v.textContent="";$("nav").className="";v.append(el("h2",title));scrollTo(0,0)}
+const btn=(x,f,p=v)=>{const b=el("button",x,"w");b.onclick=f;p.append(b);return b};
+const card=(a,b)=>{const c=el("div","","card");c.append(el("b",a));if(b)c.append(el("div",b,"m"));v.append(c);return c};
+
+function home(){page("اليوم");const t=today();
+ const left=Math.ceil((D("2027-05-30")-D(t))/DAY);card("باقي "+left+" يوم على الاختبار",fmt("2027-05-30"));
+ card("حجز الاختبار (بنين)","الفترة الأولى والثانية: 7 إلى 11 فبراير 2027 · التسجيل المتأخر: من 18 أبريل");
+ card("مواعيد الاختبار","الأولى: 27–31 مايو · الثانية: 4–8 يونيو 2027");
+ const d=PLAN.find(x=>x.d>=t);if(d)dayCard(d);
+ const s=el("p",saved,"m");s.id="st";v.append(s)}
+function dayCard(d){const n=d.tasks.length,f=d.tasks.filter(x=>x[0]=="F").length;
+ const h=Math.round((f*1.5+(n-f)*.75)*2)/2;
+ const c=card(fmt(d.d),d.off||d.note&&d.note+" · 3 ساعات"||"ذاكر "+h+" ساعات تقريبًا: "+(f?"شاهد الفيديو ثم حل أسئلة الدرس":"تجميعات"));
+ d.tasks.forEach(k=>{const id=k.slice(1),x=L[id],key=k,l=el("label"),i=el("input"),s=el("span",(k[0]=="F"?"تأسيس":"تجميعات")+" · "+SUB[x.k][0]+": "+x.n);
+  i.type="checkbox";const is=()=>k[0]=="F"?!!S.done[id]:!!S.done[key];i.checked=is();l.className=i.checked?"done":"";
+  i.onchange=()=>{mark(k[0]=="F"?id:key,i.checked);l.className=i.checked?"done":""};
+  s.onclick=e=>{e.preventDefault();lesson(id,k[0])};l.append(i,s);c.append(l)})}
+function schedule(m){const t=today();m=m||(t<"2027-01-03"?"2027-01":t.slice(0,7));page("الجدول");
+ const r=el("div");["يناير","فبراير","مارس","أبريل","مايو"].forEach((n,i)=>{const b=el("button",n);b.onclick=()=>schedule("2027-0"+(i+1));r.append(b)});v.append(r);
+ PLAN.filter(x=>x.d.startsWith(m)).forEach(dayCard)}
+function subjects(){page("المواد");for(const k in SUB)btn(SUB[k][0],()=>{page(SUB[k][0]);IDS.filter(i=>L[i].k==k).forEach(i=>btn((S.done[i]?"✓ ":"")+L[i].n+" ("+pool(i).length+" سؤال)",()=>lesson(i,"F")))})}
+function lesson(id,type){const x=L[id],p=pool(id);page(x.n);v.append(el("p",SUB[x.k][0]+" · "+(type=="C"?"تجميعات":"تأسيس"),"m"));
+ if(p.length)btn("ابدأ اختبار الدرس ("+p.length+")",()=>play(p,x.n,x.k=="m"&&type=="F",()=>mark(type=="C"?"C"+id:id,true)));
+ else card("ما فيه أسئلة بعد","أرسل ملف الدرس في المحادثة، أو الصق الأسئلة هنا.");
+ v.append(el("p","سطر لكل سؤال: السؤال | الصحيح | خطأ | خطأ","m"));const a=el("textarea");v.append(a);
+ btn("حفظ الأسئلة",()=>{const add=a.value.split("\n").map(r=>r.split("|").map(s=>s.trim())).filter(r=>r.length==4&&r.every(Boolean));
+  if(!add.length){a.placeholder="تأكد من الصيغة";a.value="";return}X[id]=(X[id]||[]).concat(add.map(r=>({...r})).map(o=>Object.values(o)));save("q-"+id,{t:JSON.stringify(X[id])});lesson(id,type)})}
+const all=()=>IDS.flatMap(pool);
+const learned=()=>IDS.filter(i=>S.done[i]).flatMap(pool);
+function run(list,title){btn(title+" ("+list.length+")",()=>list.length&&play(list,title))}
+const week=d=>Math.floor((D(d)-D("2027-01-03"))/DAY/7)+1;
+function review(){page("المراجعة");v.append(el("p","كل درس تخلصه ينضاف هنا تلقائيًا.","m"));run(learned(),"اختبار محاكي تراكمي");
+ const w={};IDS.forEach(i=>{if(S.done[i])(w[week(S.done[i])]=w[week(S.done[i])]||[]).push(i)});
+ for(const n in w){const nm=n<1?"قبل البداية":"الأسبوع "+n;card(nm,w[n].map(i=>L[i].n).join("، "));run(w[n].flatMap(pool),"اختبار "+nm)}}
+function mocks(){page("الاختبارات المحاكية");run(learned(),"التراكمي (اللي خلصته)");run(all(),"الشامل");for(const k in SUB)run(IDS.filter(i=>L[i].k==k).flatMap(pool),SUB[k][0])}
+function game(){page("اللعبة");v.append(el("p","اختر الإجابة وشخصيتك تمشي لها.","m"));run(learned(),"العب بالدروس المخلصة");run(all(),"العب بكل الأسئلة")}
+function errors(){page("الأخطاء");const e=all().filter(q=>S.err[q.key]);run(e,"حل أخطائي");e.forEach(q=>card(q.q[0],L[q.id].n+" · الصحيح: "+q.q[1]))}
+
+function play(list,title,timed,onEnd){const qs=[...list].sort(()=>Math.random()-.5);let n=0,score=0;
+ (function next(){page(title);
+  if(n==qs.length){card("نتيجتك "+score+" من "+qs.length,Math.round(score/qs.length*100)+"%");if(onEnd)onEnd();btn("للرئيسية",home);return}
+  const cur=qs[n],info=el("div","سؤال "+(n+1)+"/"+qs.length+" · "+score*10+" نقطة","m");card(cur.q[0]);v.append(info);
+  const road=el("div");road.id="road";const me=el("div");me.id="me";me.style.right="calc(50% - 27px)";
+  const opts=cur.q.slice(1).sort(()=>Math.random()-.5);let locked=false;
+  const answer=a=>{if(locked)return;locked=true;clearInterval(tick);const ok=a==cur.q[1];
+   if(a!=null){me.style.right="calc("+(opts.indexOf(a)*33.33+16.66)+"% - 27px)";me.style.bottom="160px"}
+   if(ok){score++;delete S.err[cur.key]}else S.err[cur.key]=1;save("main",S);
+   [...road.querySelectorAll(".sign")].forEach(s=>{if(s.textContent==cur.q[1])s.style.borderColor="var(--ok)";else if(s.textContent==a)s.style.borderColor="var(--no)"});
+   info.textContent=ok?"صح! 👏":(a==null?"انتهى الوقت. ":"غلط. ")+"الصحيح: "+cur.q[1];
+   const b=btn("التالي",()=>{n++;next()});b.scrollIntoView({block:"nearest"})};
+  opts.forEach((o,i)=>{const s=el("button",o,"sign");s.style.right=(i*33.33+1.1)+"%";s.onclick=()=>answer(o);road.append(s)});
+  road.append(me);v.append(road);
+  if(timed){let s=60;const t=el("b","⏱ 60");v.insertBefore(t,road);tick=setInterval(()=>{t.textContent="⏱ "+--s;if(!s)answer(null)},1000)}
+ })()}
+
+[["الرئيسية",home],["المواد والدروس",subjects],["الجدول",()=>schedule()],["الاختبارات المحاكية",mocks],["لعبة الاختبارات",game],["الأخطاء",errors],["المراجعة والأسابيع",review]].forEach(([a,f])=>btn(a,f,$("nav")));
+$("menu").onclick=()=>$("nav").classList.toggle("on");
+
+(async()=>{const put=(k,d)=>{if(k=="main")S={done:d.done||{},err:d.err||{}};else if(k.startsWith("q-"))try{X[k.slice(2)]=JSON.parse(d.t)}catch(e){}};
+ try{for(const k of ["main",...IDS.map(i=>"q-"+i)]){const s=localStorage.getItem("th_"+k);if(s)put(k,JSON.parse(s))}}catch(e){}
+ try{const db=await window.claude?.use("db"),u=await window.claude?.use("user"),id=await u?.id();
+  if(db&&id){const c=db.collection("data/users/"+id),snap=await c.get();snap.docs.forEach(d=>put(d.id,d.data()));ref=c;saved="محفوظ في الموقع على حسابك ✓"}}catch(e){}
+ home()})();
+</script></body></html>
